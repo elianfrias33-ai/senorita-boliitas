@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FBF1EF">
+<title>Señorita Boliitas — Accesorios Artesanales RD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* palette from the brand logo: dusty rose "SB", fuchsia heart, black script */
+:root {
+  --bg: #FBF1EF;
+  --card: #FFF7F5;
+  --surface: #F3DCDA;
+  --carbon: #1F1A1C;
+  --ink-strong: #0F0809;
+  --zinc: #6E5F62;
+  --ash: #A89396;
+  --mist: #EDD3D1;
+  --fog: #F5E1DF;
+  --white: #fff;
+  --nude: #E4C0C0;
+  --nude-deep: #C99496;
+  --rosa: #D9267E;
+  --rosa-brand: #F0308F;
+  --rosa-soft: #F8DDE4;
+  --rosa-hover: #B81B68;
+  --rosa-deep: #9A1556;
+  --petal: #E4C0C0;
+  --caramelo: #C99496;
+  --green: #25d366;
+  --script: "Great Vibes", "Lora", cursive;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --ease-out: cubic-bezier(0,0,.2,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; scroll-padding-top: 80px }
+body { font-family: var(--sans); background: var(--bg); color: var(--carbon); -webkit-font-smoothing: antialiased; letter-spacing: -.005em; line-height: 1.55; overflow-x: hidden }
+img { max-width: 100%; display: block }
+a { color: inherit; text-decoration: none }
+
+.skip-link { background: var(--rosa); color: #fff; z-index: 200; border-radius: 9999px; padding: 8px 16px; font-size: .8rem; font-weight: 600; position: absolute; top: -100%; left: 16px; transition: top .2s }
+.skip-link:focus { top: 8px }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px }
+
+.wrap { max-width: 1200px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); margin: 0 auto }
+
+/* ─── HEADER ─── */
+/* header floats while scrolling; no bar, only a soft fade behind it so the logo stays readable */
+.hdr { z-index: 100; width: min(92%, 1160px); position: fixed; top: 16px; left: 0; right: 0; margin-inline: auto }
+.hdr::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 96px; background: linear-gradient(to bottom, var(--bg) 0%, rgba(251,241,239,.85) 45%, rgba(251,241,239,0) 100%); opacity: 0; transition: opacity .3s; pointer-events: none; z-index: -1 }
+.hdr.scrolled::before { opacity: 1 }
+.hdr-pill { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0 }
+.logo { font-family: var(--script); font-size: 2.2rem; font-weight: 400; color: var(--ink-strong); -webkit-text-stroke: .6px var(--ink-strong); white-space: nowrap; flex-shrink: 0; line-height: 1 }
+.logo .heart { color: var(--rosa-brand); -webkit-text-stroke: 0; font-style: normal; font-family: var(--sans); font-size: 1.25rem; vertical-align: super; margin-left: 2px }
+
+.cart-btn { cursor: pointer; color: var(--ink-strong); background: none; border: none; border-radius: 9999px; display: flex; justify-content: center; align-items: center; width: 42px; height: 42px; position: relative; transition: color .3s, background .3s }
+.cart-btn:hover { color: var(--rosa); background: rgba(255,255,255,.5) }
+.cart-badge { background: var(--rosa); color: #fff; border-radius: 9999px; width: 18px; height: 18px; display: flex; justify-content: center; align-items: center; font-size: .55rem; font-weight: 700; position: absolute; top: -3px; right: -3px; opacity: 0; transform: scale(0); transition: opacity .3s var(--ease-spring), transform .3s var(--ease-spring) }
+.cart-badge.show { opacity: 1; transform: scale(1) }
+
+.hdr-right { display: flex; align-items: center; gap: 4px }
+
+/* ─── SEARCH ─── */
+.search-panel { position: fixed; inset: 0; z-index: 130; background: rgba(31,26,28,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; justify-content: center; align-items: flex-start; padding: 80px 16px 16px; opacity: 0; transition: opacity .25s }
+.search-panel.open { opacity: 1 }
+.search-panel[hidden] { display: none }
+.search-box { width: min(560px, 100%); background: var(--card); border: 1px solid var(--mist); border-radius: 22px; padding: 10px 10px 18px; box-shadow: 0 24px 60px rgba(31,26,28,.18); transform: translateY(-10px); transition: transform .3s var(--ease) }
+.search-panel.open .search-box { transform: translateY(0) }
+.search-field { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--mist); color: var(--zinc) }
+.search-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-family: var(--sans); font-size: 1rem; color: var(--carbon); padding: 8px 0 }
+.search-field input::-webkit-search-cancel-button { display: none }
+.search-close { background: var(--surface); border: 0; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: var(--carbon); cursor: pointer }
+.search-popular { padding: 16px 14px 4px }
+.search-label { font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--zinc); margin-bottom: 12px }
+.search-chips { display: flex; flex-wrap: wrap; gap: 8px }
+.search-chip { font-family: var(--sans); font-size: .8rem; font-weight: 500; color: var(--carbon); background: var(--surface); border: 1px solid transparent; border-radius: 9999px; padding: 9px 18px; cursor: pointer; transition: background .2s, color .2s, border-color .2s }
+.search-chip:hover { background: var(--card); border-color: var(--rosa); color: var(--rosa) }
+.search-results { display: grid; gap: 2px; padding: 8px 4px 0 }
+.search-row { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-radius: 12px; padding: 8px 10px; cursor: pointer; font-family: var(--sans); color: var(--carbon) }
+.search-row:hover { background: var(--fog) }
+.search-thumb { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; display: block }
+.search-name { font-size: .86rem; font-weight: 500 }
+.search-price { font-size: .76rem; font-weight: 600; color: var(--rosa); white-space: nowrap }
+.search-empty { padding: 16px 12px 4px; font-size: .84rem; color: var(--zinc) }
+.search-empty a { color: var(--rosa); font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+
+/* ─── HERO ─── */
+.hero { background: var(--nude); display: flex; align-items: center; min-height: 100dvh; position: relative; overflow: hidden }
+.hero-bg { position: absolute; inset: 0; z-index: 0 }
+.hero-bg-gradient { position: absolute; inset: 0; background: linear-gradient(160deg, #FBEDEB 0%, #F3D9D7 50%, #E4C0C0 100%) }
+.hero-bg::after { content: "SB"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font-family: var(--serif); font-size: clamp(16rem, 42vw, 34rem); font-weight: 500; line-height: 1; letter-spacing: -.04em; color: rgba(255,255,255,.38); pointer-events: none; user-select: none }
+.hero-glow { position: absolute; width: 650px; height: 650px; border-radius: 50%; background: radial-gradient(circle, rgba(240,48,143,.14) 0%, transparent 70%); top: 0; right: -15%; pointer-events: none }
+.hero-glow-2 { position: absolute; width: 450px; height: 450px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.5) 0%, transparent 70%); bottom: 10%; left: -8%; pointer-events: none }
+.hero-beads { position: absolute; inset: 0; pointer-events: none; z-index: 1 }
+.hero-bead { position: absolute; width: 12px; height: 12px; border-radius: 50%; opacity: .35 }
+.hero-content { z-index: 2; text-align: center; width: 100%; padding: 140px 0 100px; position: relative }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.6rem, 7vw, 4.8rem); font-weight: 400; letter-spacing: -.01em; color: var(--carbon); line-height: 1.08; margin-bottom: 24px; text-wrap: balance }
+.hero h1 em { font-family: var(--script); font-style: normal; color: var(--rosa); font-weight: 400; font-size: 1.25em; line-height: .8 }
+.hero-sub { color: var(--zinc); font-size: clamp(.88rem, 1.4vw, 1.05rem); font-weight: 300; line-height: 1.65; max-width: 440px; margin: 0 auto 20px; letter-spacing: .01em }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.55); border: 1px solid rgba(217,38,126,.25); border-radius: 9999px; padding: 8px 20px; font-size: .72rem; font-weight: 500; color: var(--carbon); margin-bottom: 36px }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rosa); animation: pulse 2s infinite }
+@keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .4 } }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px }
+.btn-pill { font-family: var(--sans); border: none; border-radius: 9999px; padding: 14px 32px; font-size: .78rem; font-weight: 600; letter-spacing: -.005em; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform .3s var(--ease-spring), box-shadow .3s, background .3s }
+.btn-fill { background: var(--rosa); color: #fff }
+.btn-fill:hover { background: var(--rosa-hover); box-shadow: 0 8px 32px rgba(217,38,126,.35) }
+.btn-ghost { color: var(--carbon); background: rgba(255,255,255,.45); border: 1px solid rgba(31,26,28,.2) }
+.btn-ghost:hover { background: rgba(255,255,255,.75); border-color: var(--carbon) }
+
+.hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2 }
+.hero-scroll span { font-size: .6rem; font-weight: 500; letter-spacing: .15em; color: rgba(31,26,28,.45); text-transform: uppercase }
+.scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, rgba(31,26,28,.4), transparent); animation: scrollDown 2s infinite }
+@keyframes scrollDown { 0% { transform: scaleY(0); transform-origin: top } 50% { transform: scaleY(1); transform-origin: top } 51% { transform-origin: bottom } 100% { transform: scaleY(0); transform-origin: bottom } }
+
+/* ─── SECTIONS ─── */
+.sec { padding-block: clamp(64px, 10vw, 100px) }
+.sec-head { text-align: center; margin-bottom: clamp(40px, 6vw, 60px) }
+.sec-head h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance }
+.sec-sub { color: var(--zinc); font-size: .9rem; font-weight: 300; max-width: 420px; margin: 12px auto 0; line-height: 1.6 }
+
+/* ─── CATEGORIES ─── */
+.cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px }
+.cat-card { border-radius: 16px; overflow: hidden; aspect-ratio: 1; position: relative; cursor: pointer; transition: transform .4s var(--ease-spring) }
+.cat-card:hover { transform: scale(1.02) }
+.cat-card-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(31,26,28,.75) 0%, transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 20px }
+.cat-card-label { font-family: var(--serif); color: #fff; font-size: 1.1rem; font-weight: 500 }
+.cat-card-count { color: rgba(255,255,255,.6); font-size: .7rem; font-weight: 400 }
+
+/* ─── FEATURES ─── */
+.feat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 20px }
+.feat-card { background: var(--card); border: 1px solid var(--mist); border-radius: 16px; padding: 28px 24px; text-align: center; transition: transform .3s var(--ease-spring) }
+.feat-card:hover { transform: translateY(-2px) }
+.feat-ic { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--rosa-soft); border-radius: 12px; margin: 0 auto 16px }
+.feat-card h3 { font-family: var(--sans); font-size: .82rem; font-weight: 600; margin-bottom: 6px }
+.feat-card p { color: var(--zinc); font-size: .74rem; font-weight: 300; line-height: 1.55 }
+
+/* ─── FILTERS ─── */
+.fil-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 32px }
+.fil { font-family: var(--sans); font-size: .72rem; font-weight: 500; letter-spacing: .01em; color: var(--zinc); background: var(--card); border: 1px solid var(--mist); border-radius: 9999px; padding: 9px 20px; cursor: pointer; transition: all .25s }
+.fil.on { background: var(--rosa); color: #fff; border-color: var(--rosa) }
+.fil:not(.on):hover { border-color: var(--rosa); color: var(--rosa) }
+
+/* ─── PRODUCT GRID ─── */
+.prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px }
+.prod-card { background: var(--card); border: 1px solid var(--mist); border-radius: 16px; overflow: hidden; transition: transform .4s var(--ease-spring), box-shadow .4s }
+.prod-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(31,26,28,.08) }
+.prod-img { aspect-ratio: 1; overflow: hidden; position: relative; cursor: pointer }
+.prod-img-ov { position: absolute; inset: 0; background: rgba(31,26,28,.55); opacity: 0; transition: opacity .3s; display: flex; align-items: center; justify-content: center }
+.prod-card:hover .prod-img-ov { opacity: 1 }
+.prod-quick { background: var(--card); border: none; border-radius: 9999px; padding: 10px 24px; font-family: var(--sans); font-size: .72rem; font-weight: 600; cursor: pointer; transition: transform .2s var(--ease-spring) }
+.prod-quick:hover { transform: scale(1.05) }
+.prod-tag { position: absolute; top: 12px; left: 12px; background: var(--rosa); color: #fff; border-radius: 9999px; padding: 4px 12px; font-size: .6rem; font-weight: 600; letter-spacing: .02em; z-index: 1 }
+.prod-body { padding: 16px 18px 18px }
+.prod-cat { font-size: .62rem; font-weight: 500; color: var(--rosa); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px }
+.prod-name { font-family: var(--serif); font-size: 1rem; font-weight: 500; line-height: 1.3; margin-bottom: 6px }
+.prod-desc { font-size: .74rem; color: var(--zinc); font-weight: 300; line-height: 1.5; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.prod-foot { display: flex; justify-content: space-between; align-items: center }
+.prod-price { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--carbon) }
+.prod-actions { display: flex; align-items: center; gap: 6px }
+.prod-add { font-family: var(--sans); font-size: .66rem; font-weight: 600; border: 1px solid var(--rosa); color: var(--rosa); background: transparent; border-radius: 9999px; padding: 7px 16px; cursor: pointer; transition: all .25s }
+.prod-add:hover { background: var(--rosa); color: #fff }
+.prod-add.added { background: var(--rosa); color: #fff; border-color: var(--rosa) }
+.prod-wa { display: flex; align-items: center; gap: 4px; font-size: .64rem; font-weight: 500; color: var(--green); border: 1px solid var(--green); border-radius: 9999px; padding: 7px 12px; transition: all .25s }
+.prod-wa:hover { background: var(--green); color: #fff }
+
+/* ─── TESTIMONIALS ─── */
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+.testi-card { background: var(--card); border: 1px solid var(--mist); border-radius: 16px; padding: 28px 24px }
+.testi-stars { color: var(--caramelo); font-size: .9rem; margin-bottom: 14px; letter-spacing: 2px }
+.testi-text { font-size: .82rem; font-weight: 300; line-height: 1.65; color: var(--carbon); margin-bottom: 16px; font-style: italic }
+.testi-name { font-weight: 600; font-size: .78rem }
+.testi-loc { font-size: .68rem; color: var(--zinc); font-weight: 300 }
+
+/* ─── ABOUT ─── */
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center }
+.about-text p { font-size: .88rem; font-weight: 300; line-height: 1.7; color: var(--zinc); margin-bottom: 16px }
+.about-text p:last-child { margin-bottom: 0 }
+.about-img { aspect-ratio: 4/5; border-radius: 20px; overflow: hidden }
+.ph { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-spring) }
+.prod-card:hover .prod-img .ph, .cat-card:hover .ph { transform: scale(1.05) }
+.cart-item-emoji { overflow: hidden }
+.prod-price.prod-price--ask { font-family: inherit; font-size: .74rem; font-weight: 600; letter-spacing: .02em; color: var(--rosa); white-space: nowrap; flex-basis: 100% }
+.prod-foot:has(.prod-price--ask) { flex-wrap: wrap; row-gap: 10px }
+.about-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 5rem; background: var(--surface) }
+
+/* ─── CTA ─── */
+.cta { background: linear-gradient(135deg, var(--rosa) 0%, var(--rosa-brand) 100%); padding: 80px 0; text-align: center; position: relative; overflow: hidden }
+.cta-glow { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.18) 0%, transparent 70%); top: -40%; left: 50%; transform: translateX(-50%); pointer-events: none }
+.cta h2 { font-family: var(--serif); color: var(--white); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 400; margin-bottom: 16px; text-wrap: balance; position: relative }
+.cta h2 em { font-family: var(--script); font-style: normal; font-size: 1.35em; color: var(--white) }
+.cta p { color: rgba(255,255,255,.88); font-size: .88rem; font-weight: 300; margin-bottom: 32px; position: relative }
+.cta-btn { background: var(--carbon); color: #fff; font-size: .78rem; position: relative }
+.cta-btn:hover { background: #000; box-shadow: 0 10px 30px rgba(31,26,28,.3) }
+
+/* ─── CONTACT ─── */
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start }
+.contact-list { display: flex; flex-direction: column; gap: 20px }
+.ct { display: flex; gap: 16px; align-items: flex-start }
+.ct-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--rosa-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0 }
+.ct h4 { font-size: .78rem; font-weight: 600; margin-bottom: 2px }
+.ct p, .ct a { font-size: .78rem; color: var(--zinc); font-weight: 300 }
+.ct a:hover { color: var(--rosa) }
+.contact-cta-box { background: var(--rosa-soft); border-radius: 20px; padding: 32px; border: 1px solid var(--petal) }
+.contact-cta-box h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; margin-bottom: 10px }
+.contact-cta-box p { font-size: .82rem; color: var(--zinc); font-weight: 300; line-height: 1.6; margin-bottom: 20px }
+
+/* ─── FOOTER ─── */
+.footer { background: var(--carbon); color: var(--white); padding-top: 64px }
+.foot-brand-wrap { text-align: center; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08) }
+.foot-logo { font-family: var(--script); font-size: clamp(3rem, 8vw, 5.4rem); font-weight: 400; line-height: 1.1 }
+.foot-logo .heart { color: var(--rosa-brand); font-family: var(--sans); font-size: .35em; vertical-align: super }
+.foot-contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 40px max(24px, env(safe-area-inset-left, 0px)); max-width: 1200px; margin: 0 auto }
+.foot-col h4 { font-size: .68rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 10px }
+.foot-col p, .foot-col a { display: block; font-size: .82rem; color: rgba(255,255,255,.65); font-weight: 300; line-height: 1.6 }
+.foot-col a:hover { color: var(--rosa) }
+.foot-bottom { border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 20px max(24px, env(safe-area-inset-left, 0px)); max-width: 1200px; margin: 0 auto; font-size: .7rem; color: rgba(255,255,255,.35) }
+.foot-links { display: flex; gap: 20px }
+.foot-links a { color: rgba(255,255,255,.45); font-size: .7rem; transition: color .3s }
+.foot-links a:hover { color: var(--rosa) }
+.foot-back { color: rgba(255,255,255,.45); font-size: .7rem; transition: color .3s }
+.foot-back:hover { color: var(--rosa) }
+
+/* ─── FLOATING WA ─── */
+.wa { position: fixed; bottom: 24px; right: 24px; z-index: 90; width: 56px; height: 56px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .3s var(--ease-spring) }
+.wa:hover { transform: scale(1.08) }
+
+/* ─── TOAST ─── */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--carbon); color: #fff; border-radius: 9999px; padding: 12px 28px; font-size: .78rem; font-weight: 500; opacity: 0; transition: opacity .3s, transform .3s var(--ease-spring); z-index: 150; pointer-events: none; white-space: nowrap }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0) }
+
+/* ─── CART PANEL ─── */
+.cart-overlay { position: fixed; inset: 0; background: rgba(31,26,28,.5); z-index: 110; opacity: 0; pointer-events: none; transition: opacity .3s; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px) }
+.cart-overlay.open { opacity: 1; pointer-events: all }
+.cart-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 90vw); background: var(--card); z-index: 111; transform: translateX(100%); transition: transform .4s var(--ease); display: flex; flex-direction: column }
+.cart-panel.open { transform: translateX(0) }
+.cart-header { display: flex; justify-content: space-between; align-items: center; padding: 24px; border-bottom: 1px solid var(--mist) }
+.cart-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 500 }
+.cart-title .cart-count { font-family: var(--sans); font-size: .65rem; font-weight: 600; background: var(--rosa-soft); color: var(--rosa); border-radius: 9999px; padding: 2px 10px; margin-left: 8px }
+.cart-close { background: none; border: none; cursor: pointer; color: var(--zinc); padding: 8px; border-radius: 50%; transition: color .3s }
+.cart-close:hover { color: var(--carbon) }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px 24px }
+.cart-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--fog) }
+.cart-item-emoji { width: 48px; height: 48px; border-radius: 10px; background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0 }
+.cart-item-info { flex: 1; min-width: 0 }
+.cart-item-name { font-size: .78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cart-item-price { font-size: .74rem; color: var(--zinc); font-weight: 400 }
+.cart-item-rm { background: none; border: none; cursor: pointer; color: var(--ash); font-size: .68rem; font-weight: 500; padding: 4px 8px; border-radius: 6px; transition: color .3s, background .3s }
+.cart-item-rm:hover { color: var(--rosa-hover); background: var(--rosa-soft) }
+.cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 200px; color: var(--ash); text-align: center }
+.cart-empty p { font-size: .82rem; font-weight: 300 }
+.cart-footer { padding: 20px 24px; border-top: 1px solid var(--mist) }
+.cart-total { display: flex; justify-content: space-between; font-weight: 600; font-size: .9rem; margin-bottom: 14px }
+.cart-wa-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #fff; border-radius: 9999px; padding: 14px; font-family: var(--sans); font-size: .82rem; font-weight: 600; transition: transform .2s var(--ease-spring); text-align: center }
+.cart-wa-btn:hover { transform: scale(1.02) }
+
+/* ─── LIGHTBOX ─── */
+.lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(31,26,28,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s }
+.lightbox.open { opacity: 1; pointer-events: all }
+.lightbox-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .3s }
+.lightbox-close:hover { background: rgba(255,255,255,.2) }
+.lightbox-inner { background: var(--card); border-radius: 20px; max-width: 420px; width: 90vw; overflow: hidden; transform: scale(.95); transition: transform .3s var(--ease-spring) }
+.lightbox.open .lightbox-inner { transform: scale(1) }
+.lightbox-visual { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 5rem; background: var(--surface) }
+.lightbox-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; padding: 20px 24px 4px }
+.lightbox-price { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--rosa); padding: 0 24px }
+.lightbox-desc { font-size: .8rem; color: var(--zinc); font-weight: 300; line-height: 1.6; padding: 10px 24px 0 }
+.lb-add { display: block; width: calc(100% - 48px); margin: 20px 24px 24px; background: var(--rosa); color: #fff; border: none; border-radius: 9999px; padding: 14px; font-family: var(--sans); font-size: .82rem; font-weight: 600; cursor: pointer; transition: background .3s, transform .2s var(--ease-spring) }
+.lb-add:hover { background: var(--rosa-hover); transform: scale(1.02) }
+
+/* ─── SCROLL REVEAL ─── */
+.sr { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .6s var(--ease) }
+.sr.vis { opacity: 1; transform: translateY(0) }
+.sr-d1 { transition-delay: .1s }
+.sr-d2 { transition-delay: .2s }
+.sr-d3 { transition-delay: .3s }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .feat-row { grid-template-columns: repeat(2, 1fr) }
+  .testi-grid { grid-template-columns: 1fr }
+  .about-layout { grid-template-columns: 1fr }
+  .contact-layout { grid-template-columns: 1fr }
+  .foot-contact { grid-template-columns: 1fr; text-align: center }
+  .foot-bottom { flex-direction: column; text-align: center }
+}
+@media (max-width: 768px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr) }
+  .cat-grid .cat-card:last-child { grid-column: span 2 }
+  .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 12px }
+  .feat-row { gap: 12px }
+}
+@media (max-width: 480px) {
+  .prod-grid { grid-template-columns: 1fr }
+  .feat-row { grid-template-columns: 1fr }
+  .cat-grid .cat-card:last-child { grid-column: span 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sr { opacity: 1; transform: none; transition: none }
+  html { scroll-behavior: auto }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#tienda">Ir a la tienda</a>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="hdr-pill">
+    <a href="#" class="logo">Señorita Boliitas<span class="heart">&#9829;</span></a>
+    <div class="hdr-right">
+      <button class="cart-btn" id="search-open" aria-label="Buscar productos" aria-expanded="false" aria-controls="search-panel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+      <button class="cart-btn" id="cart-open" aria-label="Ver carrito">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-label="Buscar productos" hidden>
+  <div class="search-box">
+    <div class="search-field">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="search-input" type="search" placeholder="Buscar pulseras, rosarios, collares..." autocomplete="off" aria-label="Buscar productos">
+      <button class="search-close" id="search-close" aria-label="Cerrar búsqueda"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="search-popular" id="search-popular">
+      <p class="search-label">Búsquedas populares</p>
+      <div class="search-chips">
+        <button type="button" class="search-chip" data-search-cat="rosarios">Rosario</button>
+        <button type="button" class="search-chip" data-search-cat="pulseras">Pulsera</button>
+        <button type="button" class="search-chip" data-search-cat="chokers">Choker</button>
+        <button type="button" class="search-chip" data-search-cat="regalitos">Recuerdos</button>
+      </div>
+    </div>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
+  </div>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-beads" id="hero-beads"></div>
+  </div>
+  <div class="wrap hero-content">
+    <div class="hero-badge"><span class="dot"></span> Hecho a mano en Bonao, RD</div>
+    <h1>Accesorios hechos con <em>amor</em> y bolitas</h1>
+    <p class="hero-sub">Pulseras, rosarios, chokers y mas. Cada pieza es unica, hecha a mano con dedicacion para ti.</p>
+    <div class="hero-actions">
+      <a href="#tienda" class="btn-pill btn-fill">Ver productos</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Descubrir</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec">
+<div class="wrap">
+  <div class="sec-head sr">
+    <h2>Por que elegirnos</h2>
+    <p class="sec-sub">Mas de 10 mil seguidores confian en nuestras creaciones artesanales.</p>
+  </div>
+  <div class="feat-row">
+    <div class="feat-card sr">
+      <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="1.5"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+      <h3>Hecho a mano</h3>
+      <p>Cada pieza es creada con amor y dedicacion, asegurando un acabado unico y especial.</p>
+    </div>
+    <div class="feat-card sr sr-d1">
+      <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+      <h3>Envios a todo RD</h3>
+      <p>Recibe tus accesorios en cualquier parte de Republica Dominicana.</p>
+    </div>
+    <div class="feat-card sr sr-d2">
+      <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="1.5"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9c.26.4.4.87.42 1.36"/></svg></div>
+      <h3>Personalizado</h3>
+      <p>Creamos piezas a tu gusto con los colores y materiales que prefieras.</p>
+    </div>
+    <div class="feat-card sr sr-d3">
+      <div class="feat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="1.5"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+      <h3>Talleres creativos</h3>
+      <p>Aprende a crear tus propias pulseras en nuestros talleres presenciales en Bonao.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="sec" style="background:var(--fog);border-top:1px solid var(--mist);border-bottom:1px solid var(--mist)">
+<div class="wrap">
+  <div class="sec-head sr">
+    <h2>Nuestras categorias</h2>
+    <p class="sec-sub">Encuentra la pieza perfecta entre nuestras colecciones artesanales.</p>
+  </div>
+  <div class="cat-grid" id="cat-strip"></div>
+</div>
+</section>
+
+<!-- SHOP -->
+<section class="sec" id="tienda">
+<div class="wrap">
+  <div class="sec-head sr">
+    <h2>Nuestra coleccion</h2>
+    <p class="sec-sub">Piezas unicas hechas a mano con materiales de calidad.</p>
+  </div>
+  <div class="fil-wrap" id="filters" role="group" aria-label="Filtrar productos"></div>
+  <div class="prod-grid" id="prod-grid"></div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" style="background:var(--fog);border-top:1px solid var(--mist);border-bottom:1px solid var(--mist)">
+<div class="wrap">
+  <div class="sec-head sr">
+    <h2>Lo que dicen nuestras clientas</h2>
+    <p class="sec-sub">Experiencias reales de quienes llevan nuestras piezas.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card sr"><div class="testi-stars" aria-label="5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Las pulseras son hermosas y la calidad de las bolitas es increible. Siempre recibo halagos cuando las uso."</p><div class="testi-name">Maria L.</div><div class="testi-loc">Santo Domingo</div></div>
+    <div class="testi-card sr sr-d1"><div class="testi-stars" aria-label="5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Pedi un rosario personalizado para un regalo y quedo espectacular. El envio llego rapido a Santiago."</p><div class="testi-name">Carolina R.</div><div class="testi-loc">Santiago</div></div>
+    <div class="testi-card sr sr-d2"><div class="testi-stars" aria-label="5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Hice el taller de pulseras y fue super divertido. Ahora tengo mis propias creaciones gracias a Señorita Boliitas."</p><div class="testi-name">Ana P.</div><div class="testi-loc">Bonao</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="nosotros">
+<div class="wrap">
+  <div class="sec-head sr"><h2>Sobre Señorita Boliitas</h2></div>
+  <div class="about-layout">
+    <div class="about-text sr">
+      <p>Señorita Boliitas nacio de la pasion por crear accesorios artesanales unicos. Desde Bonao, Monseñor Nouel, llevamos piezas hechas a mano a todo el pais.</p>
+      <p>Ofrecemos pulseras, rosarios, chokers, cadenas, aretes, cajitas de regalos personalizadas y talleres creativos donde puedes aprender a crear tus propias piezas de bolitas.</p>
+      <p>Cada creacion lleva el toque personal de nuestra fundadora y su equipo, asegurando que cada pieza sea tan especial como quien la lleva.</p>
+    </div>
+    <div class="about-img sr sr-d1">
+      <img class="ph" src="img/nosotros.webp" alt="Collar de Señorita Boliitas en su tarjeta de presentación" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contacto">
+<div class="wrap">
+  <div class="sec-head sr"><h2>Contacto</h2></div>
+  <div class="contact-layout">
+    <div class="contact-list sr">
+      <div class="ct">
+        <div class="ct-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div>
+          <h4>WhatsApp</h4>
+          <p><a href="https://wa.me/18494475996" target="_blank" rel="noopener">Escribenos por WhatsApp</a></p>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="ct-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"/></svg></div>
+        <div>
+          <h4>Instagram</h4>
+          <p><a href="https://www.instagram.com/srtaboliitas/" target="_blank" rel="noopener" translate="no">@srtaboliitas</a></p>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="ct-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <h4>Ubicacion</h4>
+          <p>Bonao, Monseñor Nouel, RD</p>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="ct-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></div>
+        <div>
+          <h4>Fundadora</h4>
+          <p><a href="https://www.instagram.com/aliannyalberto/" target="_blank" rel="noopener" translate="no">@aliannyalberto</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-cta-box sr sr-d1">
+      <h3>Pedidos personalizados</h3>
+      <p>Pulseras con tus colores favoritos, rosarios para ocasiones especiales, cajitas de regalo y souvenirs para eventos. Cuentanos tu idea y la hacemos realidad.</p>
+      <a href="https://wa.me/18494475996?text=Hola%2C%20quiero%20hacer%20un%20pedido%20personalizado" target="_blank" rel="noopener" class="btn-pill btn-fill" style="font-size:.72rem">Solicitar cotizacion</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-glow"></div>
+  <div class="wrap">
+    <h2>¿Quieres una pieza <em>única</em>?</h2>
+    <p>Escríbenos por WhatsApp y creamos la pieza perfecta para ti.</p>
+    <a href="https://wa.me/18494475996" target="_blank" rel="noopener" class="btn-pill cta-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.25a9.25 9.25 0 0 0-7.9 14.06L3 21l4.8-1.27A9.25 9.25 0 1 0 12 2.25Z" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.12 7.8c-.2-.45-.4-.46-.6-.47h-.5c-.18 0-.46.07-.7.33s-.92.9-.92 2.2.94 2.55 1.07 2.73 1.82 2.92 4.5 3.98c2.22.88 2.68.7 3.16.66s1.55-.63 1.77-1.23.22-1.12.16-1.23-.24-.18-.5-.31l-1.67-.82c-.23-.12-.4-.18-.57.12s-.65.82-.8.98-.3.2-.55.07a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.15-.25-.02-.38.11-.5.12-.12.25-.3.37-.44s.16-.25.25-.42.04-.32-.02-.44z" fill="#fff"/></svg>
+      Escribir por WhatsApp
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="foot-brand-wrap">
+    <div class="foot-logo">Señorita Boliitas<span class="heart">&#9829;</span></div>
+  </div>
+  <div class="foot-contact">
+    <div class="foot-col">
+      <h4>Ubicacion</h4>
+      <p>Bonao, Monseñor Nouel</p>
+      <p>Republica Dominicana</p>
+      <p>Envios a todo el pais</p>
+    </div>
+    <div class="foot-col">
+      <h4>WhatsApp</h4>
+      <a href="https://wa.me/18494475996" target="_blank" rel="noopener">Escribenos</a>
+      <p>Pedidos y consultas</p>
+    </div>
+    <div class="foot-col">
+      <h4>Redes sociales</h4>
+      <a href="https://www.instagram.com/srtaboliitas/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.instagram.com/aliannyalberto/" target="_blank" rel="noopener">CEO @aliannyalberto</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>&copy; 2025 Señorita Boliitas. Todos los derechos reservados.</p>
+    <div class="foot-links">
+      <a href="#tienda">Tienda</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="https://wa.me/18494475996" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/srtaboliitas/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <a href="#" class="foot-back">Volver arriba &#8593;</a>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/18494475996" target="_blank" rel="noopener" class="wa" aria-label="WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2.25a9.25 9.25 0 0 0-7.9 14.06L3 21l4.8-1.27A9.25 9.25 0 1 0 12 2.25Z" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.12 7.8c-.2-.45-.4-.46-.6-.47h-.5c-.18 0-.46.07-.7.33s-.92.9-.92 2.2.94 2.55 1.07 2.73 1.82 2.92 4.5 3.98c2.22.88 2.68.7 3.16.66s1.55-.63 1.77-1.23.22-1.12.16-1.23-.24-.18-.5-.31l-1.67-.82c-.23-.12-.4-.18-.57.12s-.65.82-.8.98-.3.2-.55.07a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.15-.25-.02-.38.11-.5.12-.12.25-.3.37-.44s.16-.25.25-.42.04-.32-.02-.44z" fill="#fff"/>
+  </svg>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-label="Carrito">
+  <div class="cart-header">
+    <div class="cart-title">Tu carrito <span class="cart-count" id="cart-count-label">0</span></div>
+    <button class="cart-close" id="cart-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total"><span>Total</span><span id="cart-total">RD$0</span></div>
+    <a href="#" id="cart-wa-link" target="_blank" rel="noopener" class="cart-wa-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+      Pedir por WhatsApp
+    </a>
+  </div>
+</aside>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+  <button class="lightbox-close" id="lb-close" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <div class="lightbox-inner">
+    <div class="lightbox-visual" id="lb-visual"></div>
+    <div class="lightbox-name" id="lb-name"></div>
+    <div class="lightbox-price" id="lb-price"></div>
+    <div class="lightbox-desc" id="lb-desc"></div>
+    <button class="lb-add" id="lb-add" data-id="">Agregar al carrito</button>
+  </div>
+</div>
+
+<script>
+var WA_NUM = '18494475996';
+
+var PRODUCTS = [
+  { id:1, name:'Pulsera de Corazones', cat:'pulseras', price:null, emoji:'💗', img:'img/pulsera-corazones.webp', desc:'Bolitas blancas tipo perla con corazones rojos. Delicada y romántica.', featured:true, tag:'Destacado' },
+  { id:2, name:'Pulsera Multicolor', cat:'pulseras', price:280, emoji:'🌈', img:'img/pulsera-multicolor.webp', desc:'Pulsera de bolitas en colores vibrantes. Perfecta para combinar con cualquier outfit.', featured:false },
+  { id:3, name:'Pulsera Roja y Negra', cat:'pulseras', price:250, emoji:'❤️', img:'img/pulsera-roja-negra.webp', desc:'Combinacion clasica de bolitas rojas y negras. Estilo audaz y moderno.', featured:false },
+  { id:4, name:'Pulsera de Ají', cat:'pulseras', price:null, emoji:'💛', img:'img/pulsera-aji.webp', desc:'Hilo fino dorado con dijes de ají en verde, amarillo y rojo.', featured:false },
+  { id:5, name:'Rosario Blanco Clasico', cat:'rosarios', price:350, emoji:'🤍', img:'img/rosario-blanco.webp', desc:'Rosario de bolitas blancas con cruz dorada. Ideal para primera comunion o regalo especial.', featured:true, tag:'Nuevo' },
+  { id:6, name:'Collar Tropical', cat:'chokers', price:null, emoji:'🌈', img:'img/collar-tropical.webp', desc:'Collares de bolitas de colores con dijes de frutas, helados y ositos. Alegre y veraniego.', featured:true, tag:'Destacado' },
+  { id:7, name:'Collar Sol', cat:'chokers', price:null, emoji:'☀️', img:'img/collar-sol.webp', desc:'Hilo fino con piedritas azul cielo y dije de sol dorado.', featured:false },
+  { id:8, name:'Rosario de Madera Natural', cat:'rosarios', price:400, emoji:'🪵', img:'img/rosario-madera.webp', desc:'Rosario artesanal en madera natural tallada. Pieza unica con acabado rustico.', featured:false },
+  { id:9, name:'Choker de Bolitas Rosa', cat:'chokers', price:300, emoji:'📿', img:'img/choker-rosa.webp', desc:'Choker ajustable de bolitas rosas. El accesorio perfecto para un look juvenil.', featured:false },
+  { id:10, name:'Cadena de Bolitas Blanco', cat:'chokers', price:320, emoji:'⚪', img:'img/cadena-blanca.webp', desc:'Cadena elegante de bolitas blancas con cierre dorado.', featured:false },
+  { id:11, name:'Collar de Dijes', cat:'chokers', price:null, emoji:'✨', img:'img/collar-dijes.webp', desc:'Cadena dorada con dijes de carita feliz, estrella, flor y sol.', featured:false },
+  { id:12, name:'Collar Día de las Madres', cat:'chokers', price:null, emoji:'💐', img:'img/collar-dia-madres.webp', desc:'Cadena dorada con dijes de niños e iniciales de tus hijos. Un regalo para mamá.', featured:false },
+  { id:13, name:'Llavero con Foto', cat:'regalitos', price:null, emoji:'🔑', img:'img/llavero-foto.webp', desc:'Llavero personalizado con tu foto favorita y dijes a tu gusto.', featured:false },
+  { id:14, name:'Joyero Personalizado', cat:'regalitos', price:500, emoji:'🎁', img:'img/joyero-personalizado.webp', desc:'Joyero rosado con lazo y tus iniciales. Ideal para regalar.', featured:true, tag:'Popular' },
+  { id:15, name:'Tarjeta Memorial', cat:'regalitos', price:350, emoji:'🕊️', img:'img/tarjeta-memorial.webp', desc:'Tarjeta personalizada de homenaje con foto y mensaje especial.', featured:false },
+  { id:16, name:'Cajita Baby Shower', cat:'regalitos', price:500, emoji:'👶', img:'img/baby-shower.webp', desc:'Souvenirs personalizados para baby shower con pulsera y tarjeta.', featured:false },
+  { id:17, name:'Souvenirs Personalizados', cat:'regalitos', price:450, emoji:'🎀', img:'img/souvenirs.webp', desc:'Detalles unicos para bodas, cumpleanos y eventos especiales.', featured:false },
+  { id:18, name:'Cartera Personalizada', cat:'regalitos', price:800, emoji:'👜', img:'img/cartera-personalizada.webp', desc:'Cartera de yute con tu nombre y diseño. Se puede hacer a tu estilo.', featured:false },
+  { id:19, name:'Detalle de Agradecimiento', cat:'regalitos', price:150, emoji:'💌', img:'img/detalle-gracias.webp', desc:'Tarjeta "Gracias" con pulsera de hilo rojo. Precio por unidad.', featured:false },
+  { id:20, name:'Pulsera de Graduación', cat:'pulseras', price:null, emoji:'🎓', img:'img/pulsera-graduacion.webp', desc:'Pulsera con inicial en tarjeta de felicitación para graduados.', featured:false }
+];
+
+var CATS = [
+  { key:'all', label:'Todos' },
+  { key:'pulseras', label:'Pulseras' },
+  { key:'rosarios', label:'Rosarios' },
+  { key:'chokers', label:'Chokers y Cadenas' },
+  { key:'aretes', label:'Aretes' },
+  { key:'regalitos', label:'Regalitos' },
+  { key:'talleres', label:'Talleres' }
+];
+
+var CAT_CARDS = [
+  { key:'pulseras', emoji:'💗', img:'img/cat-pulseras.webp', name:'Pulseras', count: function(){ return PRODUCTS.filter(function(p){ return p.cat==='pulseras' }).length } },
+  { key:'rosarios', emoji:'📿', img:'img/cat-rosarios.webp', name:'Rosarios', count: function(){ return PRODUCTS.filter(function(p){ return p.cat==='rosarios' }).length } },
+  { key:'regalitos', emoji:'🎁', img:'img/cat-regalitos.webp', name:'Regalitos', count: function(){ return PRODUCTS.filter(function(p){ return p.cat==='regalitos' }).length } }
+];
+
+var currentCat = 'all', cart = [];
+
+function fmtPrice(p) { return p == null ? 'Consultar precio' : 'RD$' + p.toLocaleString('es-DO') }
+
+function waOrderText(p) {
+  return p.price == null ? 'Hola, me interesa: ' + p.name + '. ¿Cuál es el precio?' : 'Hola, quiero pedir: ' + p.name + ' - ' + fmtPrice(p.price);
+}
+
+// real Instagram photo when available, emoji tile otherwise
+function visual(item, size, lazy) {
+  if (item.img) return '<img class="ph" src="' + item.img + '" alt="' + (item.name || '') + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
+  return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:' + size + ';background:var(--surface)">' + item.emoji + '</div>';
+}
+
+function mkCard(p) {
+  var inCart = cart.indexOf(p.id) !== -1;
+  return '<article class="prod-card sr" data-id="' + p.id + '">'
+    + '<div class="prod-img">'
+    + visual(p, '3.5rem', true)
+    + (p.tag ? '<span class="prod-tag">' + p.tag + '</span>' : '')
+    + '<div class="prod-img-ov">'
+    + '<button class="prod-quick" data-view="' + p.id + '">Vista rapida</button>'
+    + '</div></div>'
+    + '<div class="prod-body">'
+    + '<div class="prod-cat">' + CATS.find(function(c){ return c.key === p.cat }).label + '</div>'
+    + '<h3 class="prod-name">' + p.name + '</h3>'
+    + '<div class="prod-desc">' + p.desc + '</div>'
+    + '<div class="prod-foot">'
+    + '<div class="prod-price' + (p.price == null ? ' prod-price--ask' : '') + '">' + fmtPrice(p.price) + '</div>'
+    + '<div class="prod-actions">'
+    + '<button class="prod-add' + (inCart ? ' added' : '') + '" data-cart="' + p.id + '">' + (inCart ? '&#10003; Agregado' : 'Agregar') + '</button>'
+    + '<a href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(waOrderText(p)) + '" target="_blank" rel="noopener" class="prod-wa" aria-label="Pedir ' + p.name + ' por WhatsApp">'
+    + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.25a9.25 9.25 0 0 0-7.9 14.06L3 21l4.8-1.27A9.25 9.25 0 1 0 12 2.25Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.12 7.8c-.2-.45-.4-.46-.6-.47h-.5c-.18 0-.46.07-.7.33s-.92.9-.92 2.2.94 2.55 1.07 2.73 1.82 2.92 4.5 3.98c2.22.88 2.68.7 3.16.66s1.55-.63 1.77-1.23.22-1.12.16-1.23-.24-.18-.5-.31l-1.67-.82c-.23-.12-.4-.18-.57.12s-.65.82-.8.98-.3.2-.55.07a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.15-.25-.02-.38.11-.5.12-.12.25-.3.37-.44s.16-.25.25-.42.04-.32-.02-.44z" fill="currentColor"/></svg>'
+    + 'Pedir</a>'
+    + '</div></div></div></article>';
+}
+
+function renderCatStrip() {
+  document.getElementById('cat-strip').innerHTML = CAT_CARDS.map(function(c) {
+    return '<div class="cat-card" data-cat-nav="' + c.key + '" tabindex="0" role="button" aria-label="Ver ' + c.name + '">'
+      + visual(c, '3.5rem', true)
+      + '<div class="cat-card-ov">'
+      + '<div class="cat-card-label">' + c.name + '</div>'
+      + '<div class="cat-card-count">' + c.count() + ' productos</div>'
+      + '</div></div>';
+  }).join('');
+}
+
+function renderFilters() {
+  document.getElementById('filters').innerHTML = CATS.filter(function(c) {
+    return c.key === 'all' || PRODUCTS.some(function(p) { return p.cat === c.key });
+  }).map(function(c) {
+    return '<button class="fil' + (c.key === currentCat ? ' on' : '') + '" data-cat="' + c.key + '" aria-pressed="' + (c.key === currentCat) + '">' + c.label + '</button>';
+  }).join('');
+}
+
+function renderCat() {
+  var items = currentCat === 'all' ? PRODUCTS : PRODUCTS.filter(function(p) { return p.cat === currentCat });
+  document.getElementById('prod-grid').innerHTML = items.map(mkCard).join('');
+  initSR();
+}
+
+function filterCat(cat) { currentCat = cat; renderFilters(); renderCat() }
+
+function addToCart(id) {
+  if (cart.indexOf(id) === -1) { cart.push(id); updateCartUI(); showToast('Agregado al carrito'); renderCat() }
+}
+
+function removeFromCart(id) {
+  var i = cart.indexOf(id);
+  if (i !== -1) { cart.splice(i, 1); updateCartUI(); renderCartItems(); renderCat() }
+}
+
+function updateCartUI() {
+  var badge = document.getElementById('cart-badge'), cl = document.getElementById('cart-count-label');
+  badge.textContent = cart.length; cl.textContent = cart.length;
+  badge.classList.toggle('show', cart.length > 0);
+  var total = cart.reduce(function(s, id) { var p = PRODUCTS.find(function(x) { return x.id === id }); return s + (p && p.price ? p.price : 0) }, 0);
+  var pending = cart.some(function(id) { var p = PRODUCTS.find(function(x) { return x.id === id }); return p && p.price == null });
+  var totalText = fmtPrice(total) + (pending ? ' + productos a consultar' : '');
+  document.getElementById('cart-total').textContent = totalText;
+  document.getElementById('cart-footer').style.display = cart.length ? '' : 'none';
+  var msg = 'Hola! Me interesan estos productos de Señorita Boliitas:\n' + cart.map(function(id) {
+    var p = PRODUCTS.find(function(x) { return x.id === id }); return p ? '- ' + p.name + ' (' + fmtPrice(p.price) + ')' : '';
+  }).join('\n') + '\nTotal: ' + totalText;
+  document.getElementById('cart-wa-link').href = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg);
+}
+
+function renderCartItems() {
+  var el = document.getElementById('cart-items');
+  if (!cart.length) {
+    el.innerHTML = '<div class="cart-empty"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--ash)" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><p>Tu carrito esta vacio</p></div>';
+    return;
+  }
+  el.innerHTML = cart.map(function(id) {
+    var p = PRODUCTS.find(function(x) { return x.id === id });
+    if (!p) return '';
+    return '<div class="cart-item"><div class="cart-item-emoji">' + (p.img ? visual(p) : p.emoji) + '</div><div class="cart-item-info"><div class="cart-item-name">' + p.name + '</div><div class="cart-item-price">' + fmtPrice(p.price) + '</div></div><button class="cart-item-rm" data-rm="' + p.id + '">Quitar</button></div>';
+  }).join('');
+}
+
+function openCart() {
+  renderCartItems();
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('cart-panel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show') }, 2200);
+}
+
+function openLightbox(id) {
+  var p = PRODUCTS.find(function(x) { return x.id === id });
+  if (!p) return;
+  document.getElementById('lb-visual').innerHTML = visual(p, '5rem');
+  document.getElementById('lb-name').textContent = p.name;
+  document.getElementById('lb-price').textContent = fmtPrice(p.price);
+  document.getElementById('lb-desc').textContent = p.desc;
+  document.getElementById('lb-add').dataset.id = p.id;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  if (!document.getElementById('cart-panel').classList.contains('open')) document.body.style.overflow = '';
+}
+
+function initSR() {
+  var els = document.querySelectorAll('.sr:not(.vis)');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e) { e.classList.add('vis') }); return }
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target) } })
+  }, { threshold: .15 });
+  els.forEach(function(e) { obs.observe(e) });
+}
+
+function normalize(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') }
+
+function openSearch() {
+  var panel = document.getElementById('search-panel');
+  panel.hidden = false;
+  requestAnimationFrame(function() { panel.classList.add('open') });
+  document.getElementById('search-open').setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function() { document.getElementById('search-input').focus() }, 50);
+}
+
+function closeSearch() {
+  var panel = document.getElementById('search-panel');
+  if (panel.hidden) return;
+  panel.classList.remove('open');
+  document.getElementById('search-open').setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+  setTimeout(function() { panel.hidden = true }, 250);
+}
+
+function renderSearch(q) {
+  var results = document.getElementById('search-results');
+  var popular = document.getElementById('search-popular');
+  var term = normalize(q.trim());
+  if (!term) { results.innerHTML = ''; popular.hidden = false; return }
+  popular.hidden = true;
+  var found = PRODUCTS.filter(function(p) {
+    var cat = CATS.find(function(c) { return c.key === p.cat });
+    return normalize(p.name + ' ' + p.desc + ' ' + (cat ? cat.label : '')).indexOf(term) !== -1;
+  });
+  if (!found.length) {
+    results.innerHTML = '<p class="search-empty">No encontramos "' + q.replace(/[<>&"]/g, '') + '". <a href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('Hola, ¿tienen ' + q + '?') + '" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></p>';
+    return;
+  }
+  results.innerHTML = found.slice(0, 8).map(function(p) {
+    return '<button type="button" class="search-row" data-search-id="' + p.id + '">'
+      + '<span class="search-thumb">' + visual(p, '1.4rem') + '</span>'
+      + '<span class="search-name">' + p.name + '</span>'
+      + '<span class="search-price">' + fmtPrice(p.price) + '</span></button>';
+  }).join('');
+}
+
+function initSearch() {
+  var panel = document.getElementById('search-panel');
+  document.getElementById('search-open').addEventListener('click', openSearch);
+  document.getElementById('search-close').addEventListener('click', closeSearch);
+  panel.addEventListener('click', function(e) { if (e.target === panel) closeSearch() });
+  document.getElementById('search-input').addEventListener('input', function() { renderSearch(this.value) });
+  panel.addEventListener('click', function(e) {
+    var chip = e.target.closest('[data-search-cat]');
+    if (chip) {
+      closeSearch(); filterCat(chip.dataset.searchCat);
+      document.getElementById('tienda').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    var row = e.target.closest('[data-search-id]');
+    if (row) { closeSearch(); openLightbox(Number(row.dataset.searchId)) }
+  });
+}
+
+function initBeads() {
+  var container = document.getElementById('hero-beads');
+  var colors = ['var(--rosa-brand)', 'var(--nude-deep)', '#fff', 'var(--rosa-soft)'];
+  for (var i = 0; i < 20; i++) {
+    var bead = document.createElement('div');
+    bead.className = 'hero-bead';
+    bead.style.left = Math.random() * 100 + '%';
+    bead.style.top = Math.random() * 100 + '%';
+    bead.style.width = bead.style.height = (6 + Math.random() * 14) + 'px';
+    bead.style.background = colors[Math.floor(Math.random() * colors.length)];
+    container.appendChild(bead);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderCatStrip(); renderFilters(); renderCat(); initSR(); initBeads();
+
+  document.addEventListener('click', function(e) {
+    var btn;
+    if ((btn = e.target.closest('[data-cart]'))) { addToCart(Number(btn.dataset.cart)); return }
+    if ((btn = e.target.closest('[data-view]'))) { openLightbox(Number(btn.dataset.view)); return }
+    if ((btn = e.target.closest('[data-cat]'))) { filterCat(btn.dataset.cat); return }
+    if ((btn = e.target.closest('[data-cat-nav]'))) { filterCat(btn.dataset.catNav); document.getElementById('tienda').scrollIntoView({ behavior: 'smooth' }); return }
+    if ((btn = e.target.closest('[data-rm]'))) { removeFromCart(Number(btn.dataset.rm)); return }
+  });
+
+  document.getElementById('cart-open').addEventListener('click', openCart);
+  document.getElementById('cart-close').addEventListener('click', closeCart);
+  document.getElementById('cart-overlay').addEventListener('click', closeCart);
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox').addEventListener('click', function(e) { if (e.target === this) closeLightbox() });
+  document.getElementById('lb-add').addEventListener('click', function() { addToCart(Number(this.dataset.id)); closeLightbox() });
+
+  initSearch();
+
+  var hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', function() { hdr.classList.toggle('scrolled', window.scrollY > 40) }, { passive: true });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { closeSearch(); closeLightbox(); closeCart() }
+  });
+});
+</script>
+</body>
+</html>
