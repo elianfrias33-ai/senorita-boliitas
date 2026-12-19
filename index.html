@@ -128,29 +128,53 @@ a { color: inherit; text-decoration: none }
 .scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, rgba(31,26,28,.4), transparent); animation: scrollDown 2s infinite }
 @keyframes scrollDown { 0% { transform: scaleY(0); transform-origin: top } 50% { transform: scaleY(1); transform-origin: top } 51% { transform-origin: bottom } 100% { transform: scaleY(0); transform-origin: bottom } }
 
-/* ─── BRACELET (canvas) ─── */
-.ring { position: relative; height: clamp(380px, 62vh, 580px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; transition: transform 1.1s var(--ease) }
-.ring.drag { cursor: grabbing }
-.ring canvas { position: absolute; max-width: none; pointer-events: none; display: block }
-.ring-sb, .ring-script { position: absolute; left: 50%; top: 50%; pointer-events: none; white-space: nowrap; line-height: 1 }
-.ring-sb { transform: translate(-50%, -66%); font-family: var(--serif); font-size: calc(var(--r, 200px) * 1.05); font-weight: 500; letter-spacing: -.04em; color: rgba(201,148,150,.3); transition: transform 1.1s var(--ease) }
-.ring-script { transform: translate(-50%, -50%); padding: .3em .25em; font-family: var(--script); font-size: calc(var(--r, 200px) * .31); color: var(--ink-strong); -webkit-text-stroke: .6px var(--ink-strong); opacity: 0; transition: opacity .35s }
-.ring-script i { font-style: normal; font-family: var(--sans); font-size: .5em; color: var(--rosa-brand); -webkit-text-stroke: 0; vertical-align: super }
-.ring-hint { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--zinc); white-space: nowrap; pointer-events: none; transition: opacity .5s }
-.ring.used .ring-hint { opacity: 0 }
+/* ─── WORDMARK: written in on arrival, then it rises into the header as you scroll ─── */
+.hero-c { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 96px; padding-bottom: 96px }
+.hero-c .hero-badge { margin-bottom: clamp(18px, 3vh, 30px) }
+.hero-mark { display: inline-block; font-family: var(--script); font-size: clamp(2.4rem, 12vw, 9.6rem); font-weight: 400; line-height: 1.1; padding: 0 .12em; color: var(--ink-strong); -webkit-text-stroke: .016em var(--ink-strong); white-space: nowrap; transform-origin: 50% 50%; will-change: transform; position: relative; z-index: 3; margin-bottom: clamp(10px, 2.4vh, 22px) }
+.hero-mark .heart { color: var(--rosa-brand); -webkit-text-stroke: 0; font-style: normal; font-family: var(--sans); font-size: .568em; vertical-align: super; margin-left: .04em; display: inline-block }
+.hero-c h1 { font-size: clamp(1.45rem, 2.8vw, 2.3rem); margin-bottom: 14px }
+.hero-c .hero-sub { margin: 0 auto 26px; max-width: 460px }
+.hero-c .hero-actions { justify-content: center }
+.hdr .logo { transition: opacity .25s }
+/* it hovers: a slow drift up and down with a little sway, the heart on its own beat, a shadow that breathes below */
+.hero-mark { --f: 1 }
+.hero-mark .fly { display: inline-block; animation: hover 6.5s ease-in-out infinite }
+.hero-mark .heart { animation: heartFloat 3.2s ease-in-out infinite }
+.hero-mark::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -.12em; height: .16em; border-radius: 50%; background: radial-gradient(closest-side, rgba(154,21,86,.22), rgba(154,21,86,0)); opacity: var(--f); transition: opacity 1.2s var(--ease); animation: shadowBreath 6.5s ease-in-out infinite; z-index: -1; pointer-events: none }
+@keyframes hover {
+  0%, 100% { transform: translate(0, calc(var(--f) * .03em)) rotate(calc(var(--f) * .4deg)) }
+  25% { transform: translate(calc(var(--f) * -.035em), calc(var(--f) * -.05em)) rotate(calc(var(--f) * -.8deg)) }
+  50% { transform: translate(0, calc(var(--f) * -.1em)) rotate(calc(var(--f) * -.2deg)) }
+  75% { transform: translate(calc(var(--f) * .035em), calc(var(--f) * -.045em)) rotate(calc(var(--f) * .9deg)) }
+}
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0) rotate(-6deg) scale(1) }
+  20% { transform: translateY(-.06em) rotate(4deg) scale(1.12) }
+  32% { transform: translateY(-.08em) rotate(6deg) scale(1) }
+  60% { transform: translateY(-.18em) rotate(-2deg) scale(1.06) }
+}
+@keyframes shadowBreath { 0%, 100% { transform: scaleX(1) } 50% { transform: scaleX(.72) scaleY(.8) } }
+html.intro .hero-mark::after { opacity: 0 }
+.hero-bead { animation: drift var(--dd, 9s) ease-in-out var(--dl, 0s) infinite alternate }
+@keyframes drift { from { translate: 0 0 } to { translate: var(--dx, 6px) var(--dy, -26px) } }
 
-/* entrance: the bracelet is strung in the centre of the screen, then moves to its place */
+/* entrance */
 .hdr { transition: opacity .7s var(--ease), transform .7s var(--ease) }
 .hi { transition: opacity .8s var(--ease) var(--d, 0s), transform .8s var(--ease) var(--d, 0s) }
+.hero-bead { transition: opacity .9s var(--ease) var(--bd, 0s), transform 1.1s var(--ease-spring) var(--bd, 0s) }
 html.intro { overflow: hidden }
 html.intro .hdr { opacity: 0; transform: translateY(-16px) }
 html.intro .wa { opacity: 0; transform: scale(.6) }
-html.intro .hi, html.intro .ring-hint, html.intro .hero-scroll { opacity: 0 }
+html.intro .hi, html.intro .hero-scroll { opacity: 0 }
 html.intro .hi { transform: translateY(26px); transition: none }
-html.intro .ring { transform: translate(var(--ix, 0px), var(--iy, 0px)); transition: none }
-html.intro .ring-sb { transform: translate(-50%, -54%) }
-html.intro .ring-script { opacity: 1; animation: write 1.15s .45s cubic-bezier(.5,.1,.3,1) both }
-@keyframes write { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+html.intro .hero-bead { opacity: 0; transform: scale(.2) translateY(40px) }
+html.intro .hero-mark { animation: markIn 2s var(--ease) both }
+html.intro .hero-mark .t { animation: write 1.35s .3s cubic-bezier(.5,.1,.3,1) both }
+html.intro .hero-mark .heart { animation: heartIn .7s 1.5s var(--ease-spring) both }
+@keyframes write { from { clip-path: inset(-10% 100% -10% 0) } to { clip-path: inset(-10% -5% -10% 0) } }
+@keyframes markIn { from { transform: scale(1.08) } to { transform: none } }
+@keyframes heartIn { from { opacity: 0; transform: scale(0) rotate(-25deg) } to { opacity: 1; transform: none } }
 
 /* ─── SECTIONS ─── */
 .sec { padding-block: clamp(64px, 10vw, 100px) }
@@ -321,7 +345,7 @@ html.intro .ring-script { opacity: 1; animation: write 1.15s .45s cubic-bezier(.
   .hero-badge { margin-bottom: 18px }
   .hero-actions { justify-content: center }
   .hero-scroll { display: none }
-  .ring { order: -1; height: clamp(250px, 38vh, 400px); margin-inline: -24px }
+  .hero-c { padding-top: 92px; padding-bottom: 64px }
   .feats { grid-template-columns: 1fr }
   .feat, .feat:first-child, .feat:last-child { display: grid; grid-template-columns: 24px 1fr; column-gap: 18px; align-items: start; padding: 18px 0; border-left: 0; border-top: 1px solid var(--nude) }
   .feat:first-child { border-top: 0 }
@@ -346,6 +370,7 @@ html.intro .ring-script { opacity: 1; animation: write 1.15s .45s cubic-bezier(.
   .logo { font-size: clamp(1.75rem, 9.4vw, 2.2rem) }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-mark .fly, .hero-mark .heart, .hero-mark::after, .hero-bead { animation: none }
   .sr { opacity: 1; transform: none; transition: none }
   html { scroll-behavior: auto }
 }
@@ -401,20 +426,13 @@ html.intro .ring-script { opacity: 1; animation: write 1.15s .45s cubic-bezier(.
     <div class="hero-glow-2"></div>
     <div class="hero-beads" id="hero-beads"></div>
   </div>
-  <div class="wrap hero-content">
-    <div>
-      <div class="hero-badge hi" style="--d:.1s"><span class="dot"></span> Hecho a mano en Bonao, RD</div>
-      <h1 class="hi" style="--d:.2s">Accesorios hechos con <em>amor</em> y bolitas</h1>
-      <p class="hero-sub hi" style="--d:.32s">Pulseras, rosarios, chokers y más. Cada pieza es única, hecha a mano con dedicación para ti.</p>
-      <div class="hero-actions hi" style="--d:.44s">
-        <a href="#tienda" class="btn-pill btn-fill">Ver productos</a>
-      </div>
-    </div>
-    <div class="ring" id="ring" role="img" aria-label="Pulsera de bolitas con el nombre Señorita Boliitas que gira al arrastrarla">
-      <span class="ring-sb" aria-hidden="true">SB</span>
-      <canvas id="ring-cv" aria-hidden="true"></canvas>
-      <span class="ring-script" aria-hidden="true">Señorita Boliitas<i>&#9829;</i></span>
-      <span class="ring-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Arrástrala para girarla</span>
+  <div class="wrap hero-c">
+    <div class="hero-badge hi" style="--d:.1s"><span class="dot"></span> Hecho a mano en Bonao, RD</div>
+    <div class="hero-mark" id="hero-mark" aria-hidden="true"><span class="fly"><span class="t">Señorita Boliitas</span><span class="heart">&#9829;</span></span></div>
+    <h1 class="hi" style="--d:.2s">Accesorios hechos con <em>amor</em> y bolitas</h1>
+    <p class="hero-sub hi" style="--d:.32s">Pulseras, rosarios, chokers y más. Cada pieza es única, hecha a mano con dedicación para ti.</p>
+    <div class="hero-actions hi" style="--d:.44s">
+      <a href="#tienda" class="btn-pill btn-fill">Ver productos</a>
     </div>
   </div>
   <div class="hero-scroll"><span>Descubrir</span><div class="scroll-line"></div></div>
@@ -871,192 +889,67 @@ function initBeads() {
     bead.style.top = Math.random() * 100 + '%';
     bead.style.width = bead.style.height = (6 + Math.random() * 14) + 'px';
     bead.style.background = colors[Math.floor(Math.random() * colors.length)];
+    bead.style.setProperty('--bd', (.2 + Math.random() * 1.4).toFixed(2) + 's');
+    bead.style.setProperty('--dd', (6 + Math.random() * 8).toFixed(1) + 's');
+    bead.style.setProperty('--dl', (-Math.random() * 10).toFixed(1) + 's');
+    bead.style.setProperty('--dx', (Math.random() * 30 - 15).toFixed(0) + 'px');
+    bead.style.setProperty('--dy', (-14 - Math.random() * 30).toFixed(0) + 'px');
     container.appendChild(bead);
   }
 }
 
-/* ─── BRACELET: beads strung in the entrance, then a 3D ring you can spin ─── */
-function initRing() {
-  var root = document.documentElement, ring = document.getElementById('ring'), cv = document.getElementById('ring-cv'), ctx = cv.getContext('2d');
+/* ─── WORDMARK: written in on arrival, then it rises into the header as you scroll ─── */
+function initMark() {
+  var root = document.documentElement, mark = document.getElementById('hero-mark'), logo = document.querySelector('.hdr .logo');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PAD = .3, TAU = Math.PI * 2;
+  var bg = document.getElementById('hero-beads'), hero = mark.closest('.hero');
 
-  // the strand: the name in letter beads, the rest in the brand colours
-  var kinds = {
-    letter: { s: 1, c: ['#ffffff', '#fbeeee', '#d9b9bb'] },
-    heart:  { s: 1.12, c: ['#ff8cc4', '#e62c86', '#8f1350'] },
-    fuchsia:{ s: 1.05, c: ['#ff8cc4', '#e62c86', '#8f1350'] },
-    pearl:  { s: .86, c: ['#ffffff', '#f7e9e7', '#cfaeb0'] },
-    rose:   { s: 1, c: ['#ffe3ec', '#f2a9c4', '#b9678a'] },
-    nude:   { s: .92, c: ['#f3d6d6', '#cf9a9c', '#8c5a5d'] },
-    gold:   { s: .5, c: ['#fff3c9', '#e0b352', '#8d6420'] }
-  };
-  var beads = 'SEÑORITA♥BOLIITAS'.split('').map(function (ch) { return { k: ch === '♥' ? 'heart' : 'letter', ch: ch } });
-  'gold fuchsia pearl rose gold nude pearl fuchsia gold rose pearl nude gold pearl rose fuchsia gold nude pearl fuchsia gold'.split(' ').forEach(function (k) { beads.push({ k: k }) });
-  var sum = beads.reduce(function (a, b) { return a + kinds[b.k].s }, 0), acc = 0;
-  beads.forEach(function (b, i) {
-    var w = kinds[b.k].s / sum * TAU;
-    b.a = acc + w / 2; acc += w; b.r = w / 2 * 1.03;
-    b.sx = Math.random() * 2 - 1; b.sy = -1.3 - Math.random() * .7; b.wait = i * 17 + Math.random() * 120;
-  });
-  var mid = beads[8].a; // the heart starts at the front, with the name around it
-  beads.forEach(function (b) { b.a -= mid });
-
-  function sprite(w, paint) { var c = document.createElement('canvas'); c.width = c.height = w; paint(c.getContext('2d'), w / 2); return c }
-  Object.keys(kinds).forEach(function (k) {
-    var c = kinds[k].c;
-    kinds[k].img = sprite(128, function (g, m) {
-      var f = g.createRadialGradient(m * .72, m * .62, m * .05, m, m, m * .98);
-      f.addColorStop(0, c[0]); f.addColorStop(.5, c[1]); f.addColorStop(1, c[2]);
-      g.fillStyle = f; g.beginPath(); g.arc(m, m, m * .97, 0, TAU); g.fill();
-      f = g.createRadialGradient(m * 1.25, m * 1.5, 0, m * 1.25, m * 1.5, m * .6); // light bounced from below
-      f.addColorStop(0, 'rgba(255,255,255,.28)'); f.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = f; g.fill();
-      f = g.createRadialGradient(m * .62, m * .5, 0, m * .62, m * .5, m * .3); // highlight
-      f.addColorStop(0, 'rgba(255,255,255,.95)'); f.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = f; g.fill();
+  // end of the entrance: a tap, key or wheel skips it
+  function done() { root.classList.remove('intro'); setTimeout(measure, 900) }
+  if (root.classList.contains('intro')) {
+    var t = setTimeout(done, 2300);
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (n) {
+      window.addEventListener(n, function () { if (root.classList.contains('intro')) { clearTimeout(t); done() } }, { passive: true, once: true });
     });
-  });
-  var shade = sprite(64, function (g, m) {
-    var f = g.createRadialGradient(m, m, 0, m, m, m);
-    f.addColorStop(0, 'rgba(120,50,70,.3)'); f.addColorStop(1, 'rgba(120,50,70,0)');
-    g.fillStyle = f; g.fillRect(0, 0, m * 2, m * 2);
-  });
+  }
+  if (still) return; // no flight: the header logo simply stays where it is
 
-  var W = 0, H = 0, R = 0, dpr = 1, rest = .8;
+  var x0 = 0, y0 = 0, dx = 0, dy = 0, sc = 1, span = 1, raf = 0;
   function measure() {
-    W = ring.clientWidth; H = ring.clientHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    R = Math.min(W * .41, H * .56);
-    rest = W < 600 ? .66 : .78; // resting tilt, in radians
-    var cw = W * (1 + PAD * 2), ch = H * (1 + PAD * 2);
-    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
-    cv.style.cssText = 'width:' + cw + 'px;height:' + ch + 'px;left:' + (-W * PAD) + 'px;top:' + (-H * PAD) + 'px';
-    ring.style.setProperty('--r', R + 'px');
-    if (root.classList.contains('intro')) {
-      ring.style.setProperty('--ix', '0px'); ring.style.setProperty('--iy', '0px');
-      var b = ring.getBoundingClientRect();
-      ring.style.setProperty('--ix', (root.clientWidth / 2 - b.left - b.width / 2) + 'px');
-      ring.style.setProperty('--iy', (window.innerHeight / 2 - b.top - b.height / 2) + 'px');
-    }
+    mark.style.transform = 'none';
+    var m = mark.getBoundingClientRect(), l = logo.getBoundingClientRect();
+    x0 = m.left + m.width / 2; y0 = m.top + window.scrollY + m.height / 2;
+    dx = (l.left + l.width / 2) - x0; dy = (l.top + l.height / 2) - y0;
+    sc = l.width / m.width;
+    span = Math.max(320, window.innerHeight * .55);
+    move();
   }
-
-  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)) };
-  var out3 = function (t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3) };
-  var inOut = function (t) { t = clamp(t, 0, 1); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 };
-
-  var playing = root.classList.contains('intro'), clock = 0, dockAt = 2000;
-  var BASE = still ? 0 : -.24, rot = 0, vel = 0, pop = 0, drag = null;
-  var px = 0, py = 0, tx = 0, ty = 0; // pointer, eased and target
-
-  function draw() {
-    var dock = playing ? inOut((clock - dockAt) / 1100) : 1;
-    var tilt = 1.42 + (rest - 1.42) * dock + py * .2 * dock;
-    var spin = rot + (playing ? 2.6 * (1 - out3(clock / (dockAt + 900))) : 0);
-    var sinT = Math.sin(tilt), cosT = Math.cos(tilt), F = R * 3.6;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.translate(cv.width / 2, cv.height / 2 - R * .2 * dock * dpr); ctx.scale(dpr, dpr);
-    ctx.rotate((-.1 + px * .07) * dock);
-
-    var list = beads.map(function (b) {
-      var q = playing ? out3((clock - b.wait) / 780) : 1, th = b.a + spin, sn = Math.sin(th), cs = Math.cos(th);
-      var rr = R * (1 + pop * .1 * Math.sin(b.a * 3 + pop * 9)), z = cs * rr * cosT, k = F / (F - z);
-      var x = sn * rr * k, y = cs * rr * sinT * k;
-      return { b: b, q: q, sn: sn, cs: cs, z: z, x: x + (b.sx * R * 1.2 - x) * (1 - q), y: y + (b.sy * R - y) * (1 - q), r: b.r * R * k };
-    }).sort(function (m, n) { return m.z - n.z });
-
-    list.forEach(function (o) { // soft shadow on the surface
-      ctx.globalAlpha = .55 * o.q * dock;
-      ctx.drawImage(shade, o.x - o.r * 1.5, o.y + R * .34 * cosT - o.r * .7, o.r * 3, o.r * 1.5);
-    });
-    ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(201,148,150,.8)'; ctx.lineWidth = 1.3; ctx.beginPath(); // thread
-    for (var i = 0; i <= 72; i++) {
-      var t = i / 72 * TAU, kk = F / (F - Math.cos(t) * R * cosT);
-      ctx.lineTo(Math.sin(t) * R * kk, Math.cos(t) * R * sinT * kk);
-    }
-    ctx.stroke();
-    list.forEach(function (o) {
-      ctx.globalAlpha = clamp(o.q * 3, 0, 1);
-      ctx.drawImage(kinds[o.b.k].img, o.x - o.r, o.y - o.r, o.r * 2, o.r * 2);
-      var face = o.cs * cosT;
-      if (!o.b.ch || face < .08) return;
-      ctx.save(); // letter on the outer side of the bead, foreshortened as it turns
-      ctx.globalAlpha *= clamp((face - .08) / .25, 0, 1);
-      ctx.translate(o.x + o.sn * o.r * .5, o.y + o.cs * sinT * o.r * .42);
-      ctx.transform(o.cs, -o.sn * sinT, 0, Math.max(cosT, .6), 0, 0);
-      ctx.fillStyle = o.b.k === 'heart' ? '#fff' : '#b01660';
-      ctx.font = '700 ' + (o.r * 1.28) + 'px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(o.b.ch, 0, o.r * .06);
-      ctx.restore();
-    });
-  }
-
-  var last = 0, raf = 0, seen = true;
-  function tick(now) {
+  function move() {
     raf = 0;
-    var dt = Math.min(now - (last || now), 40); last = now;
-    if (playing) {
-      clock += dt;
-      if (clock >= dockAt) root.classList.remove('intro');
-      if (clock >= dockAt + 1100) playing = false;
-    } else if (!drag) {
-      vel += (BASE - vel) * (1 - Math.exp(-dt * .0016)); rot += vel * dt / 1000;
-    }
-    pop *= Math.exp(-dt * .0035);
-    px += (tx - px) * .07; py += (ty - py) * .07;
-    draw(); run();
+    var y = window.scrollY, p = Math.min(1, Math.max(0, y / span));
+    var e = 1 - Math.pow(1 - p, 2.2); // slows down as it lands
+    mark.style.transform = 'translate(' + (dx * e).toFixed(1) + 'px,' + (dy * e + y).toFixed(1) + 'px) scale(' + (1 + (sc - 1) * e).toFixed(4) + ')';
+    var swap = Math.min(1, Math.max(0, (p - .9) / .1));
+    mark.style.opacity = (1 - swap).toFixed(3);
+    mark.style.setProperty('--f', (1 - e).toFixed(3));
+    mark.style.visibility = p >= 1 ? 'hidden' : '';
+    logo.style.opacity = swap.toFixed(3);
   }
-  function run() { if (seen && !raf) raf = requestAnimationFrame(tick) }
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(move) }, { passive: true });
+  window.addEventListener('resize', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener('load', measure);
+  measure();
 
-  // drag or swipe sideways to spin; vertical swipes keep scrolling the page
-  ring.addEventListener('pointerdown', function (e) {
-    if (playing || (e.pointerType === 'mouse' && e.button)) return;
-    drag = { x: e.clientX, t: e.timeStamp, moved: 0 }; vel = 0;
-    try { ring.setPointerCapture(e.pointerId) } catch (err) {}
-    ring.classList.add('drag');
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var tx = e.clientX / window.innerWidth * 2 - 1, ty = e.clientY / window.innerHeight * 2 - 1;
+    bg.style.transform = 'translate(' + (-tx * 14) + 'px,' + (-ty * 10) + 'px)';
   });
-  ring.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    var d = (e.clientX - drag.x) / R, dt = Math.max(e.timeStamp - drag.t, 1);
-    rot += d; vel = clamp(vel * .6 + d / dt * 1000 * .4, -14, 14);
-    drag.moved += Math.abs(e.clientX - drag.x); drag.x = e.clientX; drag.t = e.timeStamp;
-    if (drag.moved > 12) ring.classList.add('used');
-  });
-  function drop(e) {
-    if (!drag) return;
-    if (e.type === 'pointerup' && drag.moved < 6) { pop = still ? 0 : 1; vel = still ? 0 : -6 }
-    else if (e.timeStamp - drag.t > 90) vel = 0;
-    drag = null; ring.classList.remove('drag');
-  }
-  ring.addEventListener('pointerup', drop); ring.addEventListener('pointercancel', drop);
-
-  var hero = ring.closest('.hero'), bg = document.getElementById('hero-beads');
-  if (!still) {
-    hero.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      tx = e.clientX / window.innerWidth * 2 - 1; ty = e.clientY / window.innerHeight * 2 - 1;
-      bg.style.transform = 'translate(' + (-tx * 14) + 'px,' + (-ty * 10) + 'px)';
-    });
-    var sy = window.scrollY;
-    window.addEventListener('scroll', function () { // scrolling also turns it
-      var d = window.scrollY - sy; sy = window.scrollY;
-      if (!drag && !playing && seen) vel = clamp(vel - d * .012, -5, 5);
-    }, { passive: true });
-  }
-  // a tap, key or wheel skips the entrance
-  ['pointerdown', 'keydown', 'wheel'].forEach(function (n) {
-    window.addEventListener(n, function () { if (playing) clock = Math.max(clock, dockAt) }, { passive: true });
-  });
-
-  measure(); draw();
-  if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); draw() }).observe(ring);
-  else window.addEventListener('resize', function () { measure(); draw() });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; last = 0; run() }).observe(ring);
-  run();
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-  renderFilters(); renderCat(); initSR(); initBeads(); initRing();
+  renderFilters(); renderCat(); initSR(); initBeads(); initMark();
 
   document.addEventListener('click', function(e) {
     var btn;
