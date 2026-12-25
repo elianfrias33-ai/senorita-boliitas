@@ -1,0 +1,162 @@
+[
+ {
+  "slug": "pulsera-corazones",
+  "name": "Pulsera de Corazones",
+  "price": null,
+  "descr": "Bolitas blancas tipo perla con corazones rojos. Delicada y romántica.",
+  "img": "img/pulsera-corazones.webp",
+  "wa_img": "img/wa/pulsera-corazones.jpg"
+ },
+ {
+  "slug": "pulsera-multicolor",
+  "name": "Pulsera Multicolor",
+  "price": 280,
+  "descr": "Pulsera de bolitas en colores vibrantes. Perfecta para combinar con cualquier outfit.",
+  "img": "img/pulsera-multicolor.webp",
+  "wa_img": "img/wa/pulsera-multicolor.jpg"
+ },
+ {
+  "slug": "pulsera-roja-negra",
+  "name": "Pulsera Roja y Negra",
+  "price": 250,
+  "descr": "Combinación clásica de bolitas rojas y negras. Estilo audaz y moderno.",
+  "img": "img/pulsera-roja-negra.webp",
+  "wa_img": "img/wa/pulsera-roja-negra.jpg"
+ },
+ {
+  "slug": "pulsera-aji",
+  "name": "Pulsera de Ají",
+  "price": null,
+  "descr": "Hilo fino dorado con dijes de ají en verde, amarillo y rojo.",
+  "img": "img/pulsera-aji.webp",
+  "wa_img": "img/wa/pulsera-aji.jpg"
+ },
+ {
+  "slug": "rosario-blanco",
+  "name": "Rosario Blanco Clásico",
+  "price": 350,
+  "descr": "Rosario de bolitas blancas con cruz dorada. Ideal para primera comunión o regalo especial.",
+  "img": "img/rosario-blanco.webp",
+  "wa_img": "img/wa/rosario-blanco.jpg"
+ },
+ {
+  "slug": "collar-tropical",
+  "name": "Collar Tropical",
+  "price": null,
+  "descr": "Collares de bolitas de colores con dijes de frutas, helados y ositos. Alegre y veraniego.",
+  "img": "img/collar-tropical.webp",
+  "wa_img": "img/wa/collar-tropical.jpg"
+ },
+ {
+  "slug": "collar-sol",
+  "name": "Collar Sol",
+  "price": null,
+  "descr": "Hilo fino con piedritas azul cielo y dije de sol dorado.",
+  "img": "img/collar-sol.webp",
+  "wa_img": "img/wa/collar-sol.jpg"
+ },
+ {
+  "slug": "rosario-madera",
+  "name": "Rosario de Madera Natural",
+  "price": 400,
+  "descr": "Rosario artesanal en madera natural tallada. Pieza única con acabado rústico.",
+  "img": "img/rosario-madera.webp",
+  "wa_img": "img/wa/rosario-madera.jpg"
+ },
+ {
+  "slug": "choker-rosa",
+  "name": "Choker de Bolitas Rosa",
+  "price": 300,
+  "descr": "Choker ajustable de bolitas rosas. El accesorio perfecto para un look juvenil.",
+  "img": "img/choker-rosa.webp",
+  "wa_img": "img/wa/choker-rosa.jpg"
+ },
+ {
+  "slug": "cadena-blanca",
+  "name": "Cadena de Bolitas Blanco",
+  "price": 320,
+  "descr": "Cadena elegante de bolitas blancas con cierre dorado.",
+  "img": "img/cadena-blanca.webp",
+  "wa_img": "img/wa/cadena-blanca.jpg"
+ },
+ {
+  "slug": "collar-dijes",
+  "name": "Collar de Dijes",
+  "price": null,
+  "descr": "Cadena dorada con dijes de carita feliz, estrella, flor y sol.",
+  "img": "img/collar-dijes.webp",
+  "wa_img": "img/wa/collar-dijes.jpg"
+ },
+ {
+  "slug": "collar-dia-madres",
+  "name": "Collar Día de las Madres",
+  "price": null,
+  "descr": "Cadena dorada con dijes de niños e iniciales de tus hijos. Un regalo para mamá.",
+  "img": "img/collar-dia-madres.webp",
+  "wa_img": "img/wa/collar-dia-madres.jpg"
+ },
+ {
+  "slug": "llavero-foto",
+  "name": "Llavero con Foto",
+  "price": null,
+  "descr": "Llavero personalizado con tu foto favorita y dijes a tu gusto.",
+  "img": "img/llavero-foto.webp",
+  "wa_img": "img/wa/llavero-foto.jpg"
+ },
+ {
+  "slug": "joyero-personalizado",
+  "name": "Joyero Personalizado",
+  "price": 500,
+  "descr": "Joyero rosado con lazo y tus iniciales. Ideal para regalar.",
+  "img": "img/joyero-personalizado.webp",
+  "wa_img": "img/wa/joyero-personalizado.jpg"
+ },
+ {
+  "slug": "tarjeta-memorial",
+  "name": "Tarjeta Memorial",
+  "price": 350,
+  "descr": "Tarjeta personalizada de homenaje con foto y mensaje especial.",
+  "img": "img/tarjeta-memorial.webp",
+  "wa_img": "img/wa/tarjeta-memorial.jpg"
+ },
+ {
+  "slug": "baby-shower",
+  "name": "Cajita Baby Shower",
+  "price": 500,
+  "descr": "Souvenirs personalizados para baby shower con pulsera y tarjeta.",
+  "img": "img/baby-shower.webp",
+  "wa_img": "img/wa/baby-shower.jpg"
+ },
+ {
+  "slug": "souvenirs",
+  "name": "Souvenirs Personalizados",
+  "price": 450,
+  "descr": "Detalles únicos para bodas, cumpleaños y eventos especiales.",
+  "img": "img/souvenirs.webp",
+  "wa_img": "img/wa/souvenirs.jpg"
+ },
+ {
+  "slug": "cartera-personalizada",
+  "name": "Cartera Personalizada",
+  "price": 800,
+  "descr": "Cartera de yute con tu nombre y diseño. Se puede hacer a tu estilo.",
+  "img": "img/cartera-personalizada.webp",
+  "wa_img": "img/wa/cartera-personalizada.jpg"
+ },
+ {
+  "slug": "detalle-gracias",
+  "name": "Detalle de Agradecimiento",
+  "price": 150,
+  "descr": "Tarjeta \"Gracias\" con pulsera de hilo rojo. Precio por unidad.",
+  "img": "img/detalle-gracias.webp",
+  "wa_img": "img/wa/detalle-gracias.jpg"
+ },
+ {
+  "slug": "pulsera-graduacion",
+  "name": "Pulsera de Graduación",
+  "price": null,
+  "descr": "Pulsera con inicial en tarjeta de felicitación para graduados.",
+  "img": "img/pulsera-graduacion.webp",
+  "wa_img": "img/wa/pulsera-graduacion.jpg"
+ }
+]

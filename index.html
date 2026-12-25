@@ -223,6 +223,9 @@ html.intro .hero-mark .heart { animation: heartIn .7s 1.5s var(--ease-spring) bo
 .prod-add { font-family: var(--sans); font-size: .66rem; font-weight: 600; border: 1px solid var(--rosa); color: var(--rosa); background: transparent; border-radius: 9999px; padding: 7px 16px; cursor: pointer; transition: all .25s }
 .prod-add:hover { background: var(--rosa); color: #fff }
 .prod-add.added { background: var(--rosa); color: #fff; border-color: var(--rosa) }
+.prod-add:disabled, .lb-add:disabled { border-color: var(--ash); color: var(--zinc); background: transparent; cursor: not-allowed }
+.lb-add:disabled { background: var(--mist) }
+.prod-tag--out { background: var(--carbon) }
 .prod-wa { display: flex; align-items: center; gap: 4px; font-size: .64rem; font-weight: 500; color: var(--green); border: 1px solid var(--green); border-radius: 9999px; padding: 7px 12px; transition: all .25s }
 .prod-wa:hover { background: var(--green); color: #fff }
 
@@ -635,6 +638,10 @@ html.intro .hero-mark .heart { animation: heartIn .7s 1.5s var(--ease-spring) bo
 var WA_NUM = '18494475996';
 // public address of the site: WhatsApp reads the product photo from here (vite.config.js uses it too)
 var SITE_URL = 'https://senorita-boliitas.vercel.app';
+// Supabase: the catalogue the owner edits from /admin (filled in from sb.config.json when the site is built)
+var SB_URL = '__SB_URL__', SB_KEY = '__SB_KEY__';
+
+// copy of the catalogue, shown if the database cannot be reached
 
 var PRODUCTS = [
   { id:1, name:'Pulsera de Corazones', cat:'pulseras', price:null, emoji:'💗', img:'img/pulsera-corazones.webp', desc:'Bolitas blancas tipo perla con corazones rojos. Delicada y romántica.', featured:true, tag:'Destacado' },
@@ -671,7 +678,27 @@ var currentCat = 'all', cart = [];
 
 function fmtPrice(p) { return p == null ? 'Consultar precio' : 'RD$' + p.toLocaleString('es-DO') }
 
-function slugOf(p) { return p.img.replace(/^.*\//, '').replace(/\.\w+$/, '') }
+function slugOf(p) { return p.slug || p.img.replace(/^.*\//, '').replace(/\.\w+$/, '') }
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+
+// products from the database; on any failure the copy above stays
+function loadProducts(done) {
+  if (!/^https:\/\//.test(SB_URL) || !SB_KEY || !window.fetch) { done(); return }
+  var finished = false, ctl = 'AbortController' in window ? new AbortController() : null;
+  function finish() { if (!finished) { finished = true; done() } }
+  var timer = setTimeout(function() { if (ctl) ctl.abort(); finish() }, 4000);
+  fetch(SB_URL + '/rest/v1/products?select=*&visible=eq.true&order=sort.asc,id.asc', { headers: { apikey: SB_KEY }, signal: ctl ? ctl.signal : undefined })
+    .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json() })
+    .then(function(rows) {
+      if (finished || !Array.isArray(rows) || !rows.length) return;
+      PRODUCTS = rows.filter(function(r) { return CATS.some(function(c) { return c.key === r.cat }) }).map(function(r) {
+        return { id: r.id, slug: r.slug, name: r.name, cat: r.cat, price: r.price, img: r.img, desc: r.descr || '', tag: r.sold_out ? 'Agotado' : r.tag, soldOut: r.sold_out };
+      });
+    })
+    .catch(function() {})
+    .then(function() { clearTimeout(timer); finish() });
+}
 
 // a web page cannot attach a file to a WhatsApp chat, but WhatsApp shows the photo of the link in the message
 function photoLink(p) { return SITE_URL + '/p/' + slugOf(p) + '/' }
@@ -682,7 +709,7 @@ function waOrderText(p) {
 
 // real Instagram photo when available, emoji tile otherwise
 function visual(item, size, lazy) {
-  if (item.img) return '<img class="ph" src="' + item.img + '" alt="' + (item.name || '') + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
+  if (item.img) return '<img class="ph" src="' + esc(item.img) + '" alt="' + esc(item.name) + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
   return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:' + size + ';background:var(--surface)">' + item.emoji + '</div>';
 }
 
@@ -691,19 +718,19 @@ function mkCard(p) {
   return '<article class="prod-card sr" data-id="' + p.id + '">'
     + '<div class="prod-img">'
     + visual(p, '3.5rem', true)
-    + (p.tag ? '<span class="prod-tag">' + p.tag + '</span>' : '')
+    + (p.tag ? '<span class="prod-tag' + (p.soldOut ? ' prod-tag--out' : '') + '">' + esc(p.tag) + '</span>' : '')
     + '<div class="prod-img-ov">'
     + '<button class="prod-quick" data-view="' + p.id + '">Vista rápida</button>'
     + '</div></div>'
     + '<div class="prod-body">'
     + '<div class="prod-cat">' + CATS.find(function(c){ return c.key === p.cat }).label + '</div>'
-    + '<h3 class="prod-name">' + p.name + '</h3>'
-    + '<div class="prod-desc">' + p.desc + '</div>'
+    + '<h3 class="prod-name">' + esc(p.name) + '</h3>'
+    + '<div class="prod-desc">' + esc(p.desc) + '</div>'
     + '<div class="prod-foot">'
     + '<div class="prod-price' + (p.price == null ? ' prod-price--ask' : '') + '">' + fmtPrice(p.price) + '</div>'
     + '<div class="prod-actions">'
-    + '<button class="prod-add' + (inCart ? ' added' : '') + '" data-cart="' + p.id + '">' + (inCart ? '&#10003; Agregado' : 'Agregar') + '</button>'
-    + '<a href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(waOrderText(p)) + '" target="_blank" rel="noopener" class="prod-wa" aria-label="Pedir ' + p.name + ' por WhatsApp">'
+    + (p.soldOut ? '<button class="prod-add" disabled>Agotado</button>' : '<button class="prod-add' + (inCart ? ' added' : '') + '" data-cart="' + p.id + '">' + (inCart ? '&#10003; Agregado' : 'Agregar') + '</button>')
+    + '<a href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(waOrderText(p)) + '" target="_blank" rel="noopener" class="prod-wa" aria-label="Pedir ' + esc(p.name) + ' por WhatsApp">'
     + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.25a9.25 9.25 0 0 0-7.9 14.06L3 21l4.8-1.27A9.25 9.25 0 1 0 12 2.25Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.12 7.8c-.2-.45-.4-.46-.6-.47h-.5c-.18 0-.46.07-.7.33s-.92.9-.92 2.2.94 2.55 1.07 2.73 1.82 2.92 4.5 3.98c2.22.88 2.68.7 3.16.66s1.55-.63 1.77-1.23.22-1.12.16-1.23-.24-.18-.5-.31l-1.67-.82c-.23-.12-.4-.18-.57.12s-.65.82-.8.98-.3.2-.55.07a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.15-.25-.02-.38.11-.5.12-.12.25-.3.37-.44s.16-.25.25-.42.04-.32-.02-.44z" fill="currentColor"/></svg>'
     + 'Pedir</a>'
     + '</div></div></div></article>';
@@ -733,6 +760,7 @@ function renderCat() {
 function filterCat(cat) { currentCat = cat; markFilter(); renderCat() }
 
 function addToCart(id) {
+  var it = PRODUCTS.find(function(x) { return x.id === id }); if (!it || it.soldOut) return;
   if (cart.indexOf(id) === -1) { cart.push(id); updateCartUI(); showToast('Agregado al carrito'); markInCart(id) }
 }
 
@@ -770,7 +798,7 @@ function renderCartItems() {
   el.innerHTML = cart.map(function(id) {
     var p = PRODUCTS.find(function(x) { return x.id === id });
     if (!p) return '';
-    return '<div class="cart-item"><div class="cart-item-emoji">' + (p.img ? visual(p) : p.emoji) + '</div><div class="cart-item-info"><div class="cart-item-name">' + p.name + '</div><div class="cart-item-price">' + fmtPrice(p.price) + '</div></div><button class="cart-item-rm" data-rm="' + p.id + '">Quitar</button></div>';
+    return '<div class="cart-item"><div class="cart-item-emoji">' + (p.img ? visual(p) : p.emoji) + '</div><div class="cart-item-info"><div class="cart-item-name">' + esc(p.name) + '</div><div class="cart-item-price">' + fmtPrice(p.price) + '</div></div><button class="cart-item-rm" data-rm="' + p.id + '">Quitar</button></div>';
   }).join('');
 }
 
@@ -801,6 +829,8 @@ function openLightbox(id) {
   document.getElementById('lb-price').textContent = fmtPrice(p.price);
   document.getElementById('lb-desc').textContent = p.desc;
   document.getElementById('lb-add').dataset.id = p.id;
+  document.getElementById('lb-add').disabled = !!p.soldOut;
+  document.getElementById('lb-add').textContent = p.soldOut ? 'Agotado' : 'Agregar al carrito';
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -856,7 +886,7 @@ function renderSearch(q) {
   results.innerHTML = found.slice(0, 8).map(function(p) {
     return '<button type="button" class="search-row" data-search-id="' + p.id + '">'
       + '<span class="search-thumb">' + visual(p, '1.4rem') + '</span>'
-      + '<span class="search-name">' + p.name + '</span>'
+      + '<span class="search-name">' + esc(p.name) + '</span>'
       + '<span class="search-price">' + fmtPrice(p.price) + '</span></button>';
   }).join('');
 }
@@ -949,7 +979,7 @@ function initMark() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-  renderFilters(); renderCat(); initSR(); initBeads(); initMark();
+  initSR(); initBeads(); initMark();
 
   document.addEventListener('click', function(e) {
     var btn;
@@ -968,10 +998,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   initSearch();
 
-  // link from a WhatsApp order: open that product
-  var want = new URLSearchParams(location.search).get('producto');
-  var hit = want && PRODUCTS.find(function(p) { return slugOf(p) === want });
-  if (hit) openLightbox(hit.id);
+  loadProducts(function() {
+    renderFilters(); renderCat();
+    // link from a WhatsApp order: open that product
+    var want = new URLSearchParams(location.search).get('producto');
+    var hit = want && PRODUCTS.find(function(p) { return slugOf(p) === want });
+    if (hit) openLightbox(hit.id);
+  });
 
   var hdr = document.getElementById('hdr');
   window.addEventListener('scroll', function() { hdr.classList.toggle('scrolled', window.scrollY > 40) }, { passive: true });

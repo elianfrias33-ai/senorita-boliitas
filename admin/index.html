@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF1EF">
+<title>Panel · Señorita Boliitas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Ir a la tienda">Señorita Boliitas<span class="heart">&#9829;</span></a>
+  <span class="tag">Panel</span>
+  <div class="top-r" id="top-r" hidden>
+    <a class="btn btn-line btn-sm" href="/" target="_blank" rel="noopener">Ver tienda</a>
+    <button class="btn btn-ghost btn-sm" type="button" id="logout">Salir</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- not connected yet -->
+  <section class="card narrow" id="v-setup" hidden>
+    <h1>Falta conectar la base de datos</h1>
+    <p>Este panel necesita la dirección y la clave pública del proyecto de Supabase en el archivo <code>sb.config.json</code>.</p>
+  </section>
+
+  <!-- sign in -->
+  <section class="card narrow" id="v-login" hidden>
+    <h1>Entrar al panel</h1>
+    <p class="muted">Solo para la administradora de la tienda.</p>
+    <form id="f-login" novalidate>
+      <label>Correo<input type="email" name="email" autocomplete="username" required></label>
+      <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="err" id="login-err" role="alert"></p>
+      <button class="btn btn-fill btn-block" type="submit">Entrar</button>
+    </form>
+    <button class="link" type="button" id="forgot">Olvidé mi contraseña</button>
+  </section>
+
+  <!-- new password after the reset email -->
+  <section class="card narrow" id="v-reset" hidden>
+    <h1>Crea tu contraseña</h1>
+    <p class="muted">La usarás cada vez que entres al panel.</p>
+    <form id="f-reset" novalidate>
+      <label>Contraseña nueva<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="hint">Mínimo 8 caracteres.</p>
+      <p class="err" id="reset-err" role="alert"></p>
+      <button class="btn btn-fill btn-block" type="submit">Guardar contraseña</button>
+    </form>
+  </section>
+
+  <!-- this account may not edit -->
+  <section class="card narrow" id="v-denied" hidden>
+    <h1>Esta cuenta no tiene permiso</h1>
+    <p>Entraste como <b id="denied-mail"></b>, pero esta cuenta no está en la lista de administradoras.</p>
+    <button class="btn btn-fill" type="button" id="denied-out">Entrar con otra cuenta</button>
+  </section>
+
+  <!-- products -->
+  <section id="v-list" hidden>
+    <div class="list-head">
+      <h1>Productos <span class="count" id="count"></span></h1>
+      <button class="btn btn-fill" type="button" id="new">+ Nuevo producto</button>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+      <label class="search"><span class="sr-only">Buscar producto</span><input type="search" id="q" placeholder="Buscar producto" autocomplete="off"></label>
+    </div>
+    <ul class="rows" id="rows" aria-live="polite"></ul>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+</main>
+
+<!-- edit / new -->
+<div class="veil" id="veil" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <form id="f-prod" novalidate>
+    <div class="sheet-h">
+      <h2 id="sheet-title">Nuevo producto</h2>
+      <button class="x" type="button" id="close" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="sheet-b">
+      <div class="photo">
+        <div class="photo-box" id="photo-box"><span>Sin foto</span></div>
+        <div>
+          <label class="btn btn-line" for="file">Elegir foto</label>
+          <input type="file" id="file" accept="image/*" class="sr-only">
+          <p class="hint">Se recorta cuadrada y se achica sola para que cargue rápido.</p>
+        </div>
+      </div>
+      <label>Nombre<input name="name" maxlength="120" required></label>
+      <label>Categoría<select name="cat" id="f-cat" required></select></label>
+      <div class="price">
+        <label>Precio (RD$)<input name="price" type="number" inputmode="numeric" min="0" step="1"></label>
+        <label class="check"><input type="checkbox" name="ask"> Consultar precio (sin precio fijo)</label>
+      </div>
+      <label>Descripción<textarea name="descr" rows="3" maxlength="300"></textarea></label>
+      <label>Etiqueta en la foto
+        <select name="tag">
+          <option value="">Ninguna</option>
+          <option>Nuevo</option>
+          <option>Destacado</option>
+          <option>Popular</option>
+          <option>Oferta</option>
+        </select>
+      </label>
+      <label class="switch"><input type="checkbox" name="sold_out"><span></span> Agotado <small>No se puede agregar al carrito</small></label>
+      <label class="switch"><input type="checkbox" name="visible" checked><span></span> Visible en la tienda <small>Apágalo para esconderlo sin borrarlo</small></label>
+      <p class="err" id="prod-err" role="alert"></p>
+      <div class="confirm" id="confirm" hidden>
+        <p><b>¿Borrar este producto?</b> Se quita de la tienda y su foto se elimina. No se puede deshacer.</p>
+        <div class="confirm-b"><button class="btn btn-danger" type="button" id="del-yes">Sí, borrar</button><button class="btn btn-ghost" type="button" id="del-no">Cancelar</button></div>
+      </div>
+    </div>
+    <div class="sheet-f">
+      <button class="btn btn-ghost danger-txt" type="button" id="del">Borrar</button>
+      <button class="btn btn-fill" type="submit" id="save">Guardar</button>
+    </div>
+  </form>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="./admin.js"></script>
+</body>
+</html>
